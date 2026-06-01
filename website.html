@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech & Psychology: Fun Learning</title>
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --pink: #FF8ED4;
+            --purple: #A66CFF;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FF6B6B 0%, #556270 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Colorful top border */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--purple), var(--pink));
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin: 10px 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            display: block;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--pink));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-option {
+            background: var(--light);
+            border: 3px solid #eee;
+            width: 100%;
+            margin: 10px 0;
+            padding: 15px;
+            font-size: 1rem;
+            color: var(--dark);
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-option:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateX(10px);
+        }
+
+        .score-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .term-card {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--secondary) 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .term-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .explanation-box {
+            background: #FFF9E6;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .fun-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 15px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .hidden { display: none; }
+
+        .home-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="score-badge">⭐ <span id="score">0</span></div>
+        <button class="home-icon" onclick="goHome()">🏠</button>
+
+        <!-- SCREEN 1: HOME -->
+        <div id="screen-home" class="screen active">
+            <span class="emoji">🧠✨</span>
+            <h1>Tech Meets Psychology</h1>
+            <p style="color: #FF6B6B; font-weight: bold; font-size: 1.2rem;">
+                How Technology Is Redefining Our Minds
+            </p>
+            <p>
+                Hey! Want to learn how phones and apps change how we think and feel? 
+                <br><br>
+                Let's play a quick game with 5 cool words! 
+            </p>
+            <br>
+            <button class="btn" onclick="startGame()">Let's Go! 🚀</button>
+        </div>
+
+        <!-- SCREEN 2: GAME -->
+        <div id="screen-game" class="screen">
+            <div class="term-card">
+                <span style="opacity: 0.8;">Word #<span id="term-number">1</span> of 5</span>
+                <div class="term-title" id="current-term">Loading...</div>
+            </div>
+            <img id="term-image" src="" class="fun-img" alt="Concept">
+            <p><strong>What does this mean?</strong></p>
+            <div id="options-container"></div>
+            <button class="btn-option" onclick="goHome()" style="text-align:center; background: #eee; margin-top:15px;">🏠 Home</button>
+        </div>
+
+        <!-- SCREEN 3: RESULT -->
+        <div id="screen-result" class="screen">
+            <div id="win-result" class="hidden">
+                <span class="emoji">🎉</span>
+                <h2 style="color: #4ECDC4;">Correct! You nailed it!</h2>
+                <p>Awesome job! You're getting this!</p>
+                <button class="btn" onclick="nextTerm()">Next Word ➡️</button>
+            </div>
+
+            <div id="lose-result" class="hidden">
+                <span class="emoji">😅</span>
+                <h2 style="color: #FF6B6B;">Not Exactly!</h2>
+                <p>No worries, let me explain:</p>
+                <div class="explanation-box">
+                    <p id="explanation-text"></p>
+                </div>
+                <button class="btn" onclick="nextTerm()">Next Word ➡️</button>
+            </div>
+
+            <div id="end-result" class="hidden">
+                <span class="emoji">🏆</span>
+                <h2 style="color: #A66CFF;">You're Done! Yay!</h2>
+                <p>You learned 5 new words about tech and psychology!</p>
+                <p style="font-size: 1.5rem; color: #FF6B6B; font-weight: bold;">
+                    Score: <span id="final-score">0</span>/5 ⭐
+                </p>
+                <button class="btn" onclick="resetGame()">Play Again! 🔄</button>
+            </div>
+
+            <button class="btn-option" onclick="goHome()" style="text-align:center; margin-top:20px; background: #eee;">🏠 Home</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                id: 1,
+                term: "Behavioural Addictions",
+                image: "https://images.unsplash.com/photo-1606556619336-2f6b84a2ad1f?w=600",
+                options: [
+                    { text: "Getting addicted to healthy foods like vegetables.", correct: false },
+                    { text: "Can't stop checking phone, games, or social media even when you try.", correct: true },
+                    { text: "Physical sickness from eating too much sugar.", correct: false }
+                ],
+                explanation: "This means your brain gets hooked on things like video games, TikTok, or Instagram. Even when you want to stop, you can't! It's like your brain says 'just one more minute' forever."
+            },
+            {
+                id: 2,
+                term: "Deindividuation",
+                image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600",
+                options: [
+                    { text: "Learning something new all by yourself.", correct: false },
+                    { text: "Acting mean or crazy online because no one knows it's you.", correct: true },
+                    { text: "Feeling shy at big parties.", correct: false }
+                ],
+                explanation: "This is when people do mean things online because they feel invisible. When you're anonymous or in a big group, you might say things you would never say in real life. It's like wearing an invisible mask!"
+            },
+            {
+                id: 3,
+                term: "FOMO",
+                image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600",
+                options: [
+                    { text: "Feeling scared of missing your bus.", correct: false },
+                    { text: "Feeling anxious that friends are having fun without you.", correct: true },
+                    { text: "Wanting to stay home alone on Friday night.", correct: false }
+                ],
+                explanation: "FOMO means 'Fear of Missing Out'. When you see everyone at a party on Instagram and feel left out, or when you think everyone is doing something cool and you're not. Social media makes this feeling way bigger!"
+            },
+            {
+                id: 4,
+                term: "Neuroplasticity",
+                image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600",
+                options: [
+                    { text: "Your brain can change and learn new things anytime.", correct: true },
+                    { text: "When your phone battery lasts super long.", correct: false },
+                    { text: "A super power to read minds.", correct: false }
+                ],
+                explanation: "Your brain is like Play-Doh! It can change shape based on what you do. If you play lots of games, your brain gets super fast at that! If you read lots of books, it gets smart! Your brain never stops learning."
+            },
+            {
+                id: 5,
+                term: "Phubbing",
+                image: "https://images.unsplash.com/photo-1593642532400-2682810df593?w=600",
+                options: [
+                    { text: "Ignoring your friend to look at your phone.", correct: true },
+                    { text: "Taking selfies all day.", correct: false },
+                    { text: "Being scared of smartphones.", correct: false }
+                ],
+                explanation: "Phubbing is 'Phone Snubbing' - when you're talking to someone but keep looking at your phone instead. It's like saying 'my phone is more interesting than you!' People feel sad when you do this."
+            }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function startGame() {
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('score').innerText = score;
+            showScreen('screen-game');
+            loadTerm();
+        }
+
+        function loadTerm() {
+            const data = quizData[currentIndex];
+            document.getElementById('term-number').innerText = data.id;
+            document.getElementById('current-term').innerText = data.term;
+            document.getElementById('term-image').src = data.image;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-option';
+                btn.innerText = opt.text;
+                btn.onclick = () => handleAnswer(opt.correct);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(isCorrect) {
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').innerText = score;
+            }
+
+            document.getElementById('win-result').classList.add('hidden');
+            document.getElementById('lose-result').classList.add('hidden');
+            document.getElementById('end-result').classList.add('hidden');
+            showScreen('screen-result');
+
+            if (isCorrect) {
+                document.getElementById('win-result').classList.remove('hidden');
+            } else {
+                document.getElementById('lose-result').classList.remove('hidden');
+                document.getElementById('explanation-text').innerText = quizData[currentIndex].explanation;
+            }
+        }
+
+        function nextTerm() {
+            currentIndex++;
+            if (currentIndex < quizData.length) {
+                showScreen('screen-game');
+                loadTerm();
+            } else {
+                document.getElementById('win-result').classList.add('hidden');
+                document.getElementById('lose-result').classList.add('hidden');
+                document.getElementById('end-result').classList.remove('hidden');
+                document.getElementById('final-score').innerText = score;
+            }
+        }
+
+        function goHome() {
+            showScreen('screen-home');
+        }
+
+        function resetGame() {
+            startGame();
+        }
+    </script>
+</body>
+</html>
